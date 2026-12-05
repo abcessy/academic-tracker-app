@@ -1,0 +1,6 @@
+{
+  "name": "Academic Deadline Tracker",
+  "description": "Centralized academic deadline, subject, and reminder tracker built on a layered TypeScript architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

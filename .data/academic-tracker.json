@@ -1,0 +1,364 @@
+{
+  "users": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "email": "princessmorataaa@gmail.com",
+      "name": "Princess Mae G. Morata",
+      "googleId": "google-oauth2-princess-morata",
+      "passwordHash": "baddie2026salt000000000000000000:f9668ec8b57dc9e5382a9b685f9391f26f2cb5ad3908e954677cf871f47869163d8dcdad05a4cb87b2f22fe02902840a17489521d2ab07e21541ddda3ceefb06",
+      "role": "STUDENT",
+      "createdAt": "2026-11-18T04:13:16.812Z",
+      "updatedAt": "2026-12-04T04:19:08.325Z"
+    },
+    {
+      "id": "cdc0a171-afed-4ddd-bf04-6e552bc42087",
+      "email": "teststudent_1794975351@ssu.edu.ph",
+      "name": "Vanessa Jhane Guda",
+      "googleId": "local-389779e2-9db0-4cce-bd4c-035dfee9ab33",
+      "passwordHash": "5634d7ace613ddd45bc3a5eed14e1530:1bf32171a701e27325c1fa13780b8b9788f2759323e58406917feb299167b6de4924edee31aa23b485678b64143bb58f8de26560da267df7cc5b40546fb0a439",
+      "role": "STUDENT",
+      "createdAt": "2026-11-18T04:15:51.424Z",
+      "updatedAt": "2026-11-18T04:15:51.424Z"
+    },
+    {
+      "id": "6c05da08-0d7e-4972-ab4f-092a68632127",
+      "email": "shamela@gmail.com",
+      "name": "Shamel Joy G. Fugio",
+      "googleId": "local-b1012eaa-9591-4720-ac14-2640cd88f17c",
+      "passwordHash": "e9a42c0cd7707369decc4df0d4164e46:78131859705d6af4d172079bf9384de2b7700b1224a4997a04ca118b0c0ef1cbd32c94bcad8d02e9bf9a1d46056327215d86c5bbd47629a624953328998d5e88",
+      "role": "STUDENT",
+      "createdAt": "2026-11-24T09:36:30.054Z",
+      "updatedAt": "2026-11-24T09:36:30.054Z"
+    },
+    {
+      "id": "d0910cfa-ce8b-4121-976d-e491e4730dfa",
+      "email": "nellymorata2@gmail.com",
+      "name": "Nelly Morata",
+      "googleId": "local-eef98955-7017-4706-9b2d-df872c0a0792",
+      "passwordHash": "70c1ff7a79b2fa8b7c13459982a9db1a:2d44ba8494247d08093bce085cea038a67ad0eafd6b278f8b4dd8e24b870b9954141b1a88abfb50aa9944f4534511255c26c1346073f5f887023043d523d6407",
+      "role": "STUDENT",
+      "createdAt": "2026-12-04T04:17:28.478Z",
+      "updatedAt": "2026-12-04T04:17:47.306Z"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "22222222-2222-4222-8222-222222222201",
+      "code": "CC106B",
+      "name": "Applications Development & Emerging Technologies",
+      "instructor": "Prof. Elena Villanueva",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-18T04:13:16.812Z",
+      "scheduleDays": "Mon, Wed",
+      "startTime": "09:00",
+      "schedules": [
+        {
+          "day": "Mon",
+          "startTime": "09:00",
+          "endTime": "10:30"
+        },
+        {
+          "day": "Wed",
+          "startTime": "09:00",
+          "endTime": "10:30"
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222202",
+      "code": "IS412",
+      "name": "Enterprise Architecture & Systems Integration",
+      "instructor": "Prof. Marco Dela Cruz",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-18T04:13:16.812Z",
+      "scheduleDays": "Tue, Thu",
+      "startTime": "13:30",
+      "schedules": [
+        {
+          "day": "Tue",
+          "startTime": "13:30",
+          "endTime": "15:00"
+        },
+        {
+          "day": "Thu",
+          "startTime": "13:30",
+          "endTime": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222203",
+      "code": "IS415",
+      "name": "IT Project Management & Quality Assurance",
+      "instructor": "Prof. Clarisse Mendoza",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-18T04:13:16.812Z",
+      "scheduleDays": "Mon, Wed, Fri",
+      "startTime": "10:30",
+      "schedules": [
+        {
+          "day": "Mon",
+          "startTime": "10:30",
+          "endTime": "11:30"
+        },
+        {
+          "day": "Wed",
+          "startTime": "10:30",
+          "endTime": "11:30"
+        },
+        {
+          "day": "Fri",
+          "startTime": "10:30",
+          "endTime": "11:30"
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222204",
+      "code": "CAP402",
+      "name": "Capstone Project II — Implementation",
+      "instructor": "Dr. Roberto Navarro",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-18T04:13:16.812Z",
+      "scheduleDays": "Fri",
+      "startTime": "15:00",
+      "schedules": [
+        {
+          "day": "Fri",
+          "startTime": "15:00",
+          "endTime": "17:00"
+        }
+      ]
+    },
+    {
+      "id": "318c6350-66eb-4391-a3f2-d530bfb90b2e",
+      "name": "Applications Development & Emerging Technologies",
+      "code": "CC106B",
+      "instructor": "Prof. Elena Villanueva",
+      "userId": "cdc0a171-afed-4ddd-bf04-6e552bc42087",
+      "createdAt": "2026-11-18T04:15:51.513Z"
+    },
+    {
+      "id": "a3bed7ba-6530-402d-812a-011ae26cab0f",
+      "name": "Enterprise Architecture & Systems Integration",
+      "code": "IS412",
+      "instructor": "Prof. Marco Dela Cruz",
+      "userId": "cdc0a171-afed-4ddd-bf04-6e552bc42087",
+      "createdAt": "2026-11-18T04:15:51.513Z"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "33333333-3333-4333-8333-333333333301",
+      "title": "Build Academic Deadline Tracker MVP from Activity 7 Views",
+      "description": "Implement layered architecture (Presentation, Application, Domain, Infrastructure) with working Google Auth, state machine transitions, and reminder delivery.",
+      "dueDate": "2026-11-18T22:13:16.812Z",
+      "status": "COMPLETED",
+      "type": "PROJECT",
+      "subjectId": "22222222-2222-4222-8222-222222222201",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-18T04:13:16.812Z",
+      "updatedAt": "2026-11-24T11:41:29.044Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333302",
+      "title": "Peer Review Cross-View Consistency Audit",
+      "description": "Complete peer-review.md checklist verifying actors, state machine enums, and ERD cardinalities across all 11 diagrams.",
+      "dueDate": "2026-11-20T04:13:16.812Z",
+      "status": "COMPLETED",
+      "type": "ASSIGNMENT",
+      "subjectId": "22222222-2222-4222-8222-222222222202",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-18T04:13:16.812Z",
+      "updatedAt": "2026-11-24T11:41:30.411Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333303",
+      "title": "Midterm Practical Exam: Risk & Schedule Variance",
+      "description": "Covers Earned Value Management (CPI, SPI), critical path analysis, and sprint burndown remediation.",
+      "dueDate": "2026-11-22T04:13:16.812Z",
+      "status": "COMPLETED",
+      "type": "EXAM",
+      "subjectId": "22222222-2222-4222-8222-222222222203",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-18T04:13:16.812Z",
+      "updatedAt": "2026-11-24T11:41:35.098Z"
+    },
+    {
+      "id": "5ca3e20e-8813-4b43-992a-f43d63f3f9ab",
+      "title": "ma udo",
+      "description": "",
+      "dueDate": "2026-11-26T05:49:00.000Z",
+      "status": "COMPLETED",
+      "type": "PROJECT",
+      "subjectId": "22222222-2222-4222-8222-222222222204",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-26T05:49:02.396Z",
+      "updatedAt": "2026-11-26T05:49:26.172Z"
+    },
+    {
+      "id": "a68874f3-b209-4dba-849c-92c4026f7767",
+      "title": "ma udo si wenly",
+      "description": "",
+      "dueDate": "2026-11-28T07:49:00.000Z",
+      "status": "COMPLETED",
+      "type": "ASSIGNMENT",
+      "subjectId": "22222222-2222-4222-8222-222222222204",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-26T07:49:18.657Z",
+      "updatedAt": "2026-11-26T07:51:25.862Z"
+    },
+    {
+      "id": "95fb656b-4057-4245-b244-16bbbc8d93d5",
+      "title": "Submit Final Architecture Design Document (ADD)",
+      "description": "",
+      "dueDate": "2026-12-02T15:45:00.000Z",
+      "status": "COMPLETED",
+      "type": "ASSIGNMENT",
+      "subjectId": "22222222-2222-4222-8222-222222222201",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-11-26T15:45:36.873Z",
+      "updatedAt": "2026-12-04T04:19:10.871Z"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "7bf737bf-dcde-47f2-a811-22002c2c44e4",
+      "remindAt": "2026-11-18T16:13:16.812Z",
+      "channel": "BOTH",
+      "isSent": true,
+      "deadlineId": "33333333-3333-4333-8333-333333333301",
+      "createdAt": "2026-11-18T04:13:16.812Z"
+    },
+    {
+      "id": "626711fa-ccf3-4e0c-922d-2a6008f7290b",
+      "remindAt": "2026-11-19T16:13:16.812Z",
+      "channel": "EMAIL",
+      "isSent": true,
+      "deadlineId": "33333333-3333-4333-8333-333333333302",
+      "createdAt": "2026-11-18T04:13:16.812Z"
+    },
+    {
+      "id": "f03ee3af-ef44-46f3-801b-0ff5cfb3df35",
+      "remindAt": "2026-11-26T05:49:00.000Z",
+      "channel": "BOTH",
+      "isSent": true,
+      "deadlineId": "5ca3e20e-8813-4b43-992a-f43d63f3f9ab",
+      "createdAt": "2026-11-26T05:49:02.396Z"
+    },
+    {
+      "id": "c97c0f9f-c553-4423-8f37-618555526201",
+      "remindAt": "2026-11-28T07:49:00.000Z",
+      "channel": "BOTH",
+      "isSent": true,
+      "deadlineId": "a68874f3-b209-4dba-849c-92c4026f7767",
+      "createdAt": "2026-11-26T07:49:18.657Z"
+    },
+    {
+      "id": "264c1dbb-3cb5-4051-a81f-fd6293e9d3cb",
+      "remindAt": "2026-11-27T15:45:00.000Z",
+      "channel": "BOTH",
+      "isSent": true,
+      "deadlineId": "95fb656b-4057-4245-b244-16bbbc8d93d5",
+      "createdAt": "2026-11-26T15:45:36.873Z"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "3f49ec5a-f705-4da0-95ae-92be9652bef5",
+      "reminderId": "seed-delivery-1",
+      "deadlineId": "33333333-3333-4333-8333-333333333301",
+      "deadlineTitle": "Build Academic Deadline Tracker MVP from Activity 7 Views",
+      "subjectCode": "CC106B",
+      "recipientEmail": "princessmorataaa@gmail.com",
+      "channel": "EMAIL",
+      "subjectLine": "[CC106B] Upcoming Deadline: Build Academic Deadline Tracker MVP",
+      "body": "Reminder: Your project for CC106B is due within 24 hours. Review your state transitions and verify all 10 use cases.",
+      "sentAt": "2026-11-18T02:13:16.812Z"
+    },
+    {
+      "id": "d6580f10-7d31-4f0f-8bc8-92632cead587",
+      "reminderId": "7bf737bf-dcde-47f2-a811-22002c2c44e4",
+      "deadlineId": "33333333-3333-4333-8333-333333333301",
+      "deadlineTitle": "Build Academic Deadline Tracker MVP from Activity 7 Views",
+      "subjectCode": "CC106B",
+      "recipientEmail": "princessmorataaa@gmail.com",
+      "channel": "EMAIL",
+      "subjectLine": "[CC106B] Deadline Reminder: Build Academic Deadline Tracker MVP from Activity 7 Views",
+      "body": "Hello Princess Mae G. Morata, your CC106B deadline \"Build Academic Deadline Tracker MVP from Activity 7 Views\" is scheduled for Nov 19, 2026, 6:13 AM.",
+      "sentAt": "2026-11-24T03:43:34.130Z"
+    },
+    {
+      "id": "5b441f3c-79be-4f05-b031-394362d85ba2",
+      "reminderId": "7bf737bf-dcde-47f2-a811-22002c2c44e4",
+      "deadlineId": "33333333-3333-4333-8333-333333333301",
+      "deadlineTitle": "Build Academic Deadline Tracker MVP from Activity 7 Views",
+      "subjectCode": "CC106B",
+      "recipientEmail": "princessmorataaa@gmail.com",
+      "channel": "PUSH",
+      "subjectLine": "CC106B · Due Nov 19, 6:13 AM",
+      "body": "Push alert dispatched for \"Build Academic Deadline Tracker MVP from Activity 7 Views\".",
+      "sentAt": "2026-11-24T03:43:34.156Z"
+    },
+    {
+      "id": "fb25b2b1-909f-4fd1-83df-c19a409b4dd1",
+      "reminderId": "626711fa-ccf3-4e0c-922d-2a6008f7290b",
+      "deadlineId": "33333333-3333-4333-8333-333333333302",
+      "deadlineTitle": "Peer Review Cross-View Consistency Audit",
+      "subjectCode": "IS412",
+      "recipientEmail": "princessmorataaa@gmail.com",
+      "channel": "EMAIL",
+      "subjectLine": "[IS412] Deadline Reminder: Peer Review Cross-View Consistency Audit",
+      "body": "Hello Princess Mae G. Morata, your IS412 deadline \"Peer Review Cross-View Consistency Audit\" is scheduled for Nov 20, 2026, 12:13 PM.",
+      "sentAt": "2026-11-24T03:43:34.197Z"
+    },
+    {
+      "id": "4a61b557-0e0a-4667-b168-455dea8d097e",
+      "reminderId": "f03ee3af-ef44-46f3-801b-0ff5cfb3df35",
+      "deadlineId": "5ca3e20e-8813-4b43-992a-f43d63f3f9ab",
+      "deadlineTitle": "ma udo",
+      "subjectCode": "CAP402",
+      "recipientEmail": "princessmorataaa@gmail.com",
+      "channel": "EMAIL",
+      "subjectLine": "[CAP402] Deadline Reminder: ma udo",
+      "body": "Hello Princess Mae G. Morata, your CAP402 deadline \"ma udo\" is scheduled for Nov 26, 2026, 1:49 PM.",
+      "sentAt": "2026-11-26T05:49:11.689Z"
+    },
+    {
+      "id": "cfbba65d-f89a-4da0-af09-be5ac0213bff",
+      "reminderId": "f03ee3af-ef44-46f3-801b-0ff5cfb3df35",
+      "deadlineId": "5ca3e20e-8813-4b43-992a-f43d63f3f9ab",
+      "deadlineTitle": "ma udo",
+      "subjectCode": "CAP402",
+      "recipientEmail": "princessmorataaa@gmail.com",
+      "channel": "PUSH",
+      "subjectLine": "CAP402 · Due Nov 26, 1:49 PM",
+      "body": "Push alert dispatched for \"ma udo\".",
+      "sentAt": "2026-11-26T05:49:11.692Z"
+    },
+    {
+      "id": "67473486-cd72-460b-850d-207ccdee0bf7",
+      "reminderId": "264c1dbb-3cb5-4051-a81f-fd6293e9d3cb",
+      "deadlineId": "95fb656b-4057-4245-b244-16bbbc8d93d5",
+      "deadlineTitle": "Submit Final Architecture Design Document (ADD)",
+      "subjectCode": "CC106B",
+      "recipientEmail": "princessmorataaa@gmail.com",
+      "channel": "EMAIL",
+      "subjectLine": "[CC106B] Deadline Reminder: Submit Final Architecture Design Document (ADD)",
+      "body": "Hello Princess Mae G. Morata, your CC106B deadline \"Submit Final Architecture Design Document (ADD)\" is scheduled for Dec 2, 2026, 11:45 PM.",
+      "sentAt": "2026-11-28T03:31:17.464Z"
+    },
+    {
+      "id": "fb482b75-fe57-4af2-8cd1-9ab7088dfc42",
+      "reminderId": "264c1dbb-3cb5-4051-a81f-fd6293e9d3cb",
+      "deadlineId": "95fb656b-4057-4245-b244-16bbbc8d93d5",
+      "deadlineTitle": "Submit Final Architecture Design Document (ADD)",
+      "subjectCode": "CC106B",
+      "recipientEmail": "princessmorataaa@gmail.com",
+      "channel": "PUSH",
+      "subjectLine": "CC106B · Due Dec 2, 11:45 PM",
+      "body": "Push alert dispatched for \"Submit Final Architecture Design Document (ADD)\".",
+      "sentAt": "2026-11-28T03:31:17.542Z"
+    }
+  ]
+}
