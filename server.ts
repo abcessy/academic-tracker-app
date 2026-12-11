@@ -96,7 +96,15 @@ app.get('/api/auth/config', (_req, res) => {
       '';
     res.json({ googleClientId });
   });
-
+app.post('/api/auth/google', async (req, res) => {
+    try {
+      const session = await authService.loginWithGoogle(req.body);
+      res.json(session);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Google authentication failed.';
+      res.status(401).json({ error: message });
+    }
+  });
   app.get('/api/auth/me', requireAuth, (req: AuthenticatedRequest, res) => {
     res.json({ user: req.currentUser });
   });
