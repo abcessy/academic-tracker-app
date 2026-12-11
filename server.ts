@@ -89,14 +89,12 @@ async function bootstrap(): Promise<void> {
     }
   });
 
-  app.post('/api/auth/google', async (req, res) => {
-    try {
-      const session = await authService.loginWithGoogle(req.body);
-      res.json(session);
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : 'Google authentication failed.';
-      res.status(401).json({ error: message });
-    }
+app.get('/api/auth/config', (_req, res) => {
+    const googleClientId =
+      process.env.GOOGLE_CLIENT_ID?.trim() ||
+      process.env.VITE_GOOGLE_CLIENT_ID?.trim() ||
+      '';
+    res.json({ googleClientId });
   });
 
   app.get('/api/auth/me', requireAuth, (req: AuthenticatedRequest, res) => {

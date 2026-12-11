@@ -51,7 +51,13 @@ export interface IReminderRepository {
 }
 
 export interface IGoogleAuth {
-  validateTokenOrPayload(input: { email: string; name: string; googleId?: string; role?: string }): Promise<{
+  validateTokenOrPayload(input: {
+    accessToken?: string;
+    email?: string;
+    name?: string;
+    googleId?: string;
+    role?: string;
+  }): Promise<{
     email: string;
     name: string;
     googleId: string;

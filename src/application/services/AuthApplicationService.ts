@@ -138,10 +138,23 @@ export class AuthApplicationService {
         updatedAt: now,
       });
       await this.db.users.save(user);
-    } else if (input.role && user.role !== input.role) {
-      user.role = input.role;
-      user.updatedAt = now;
-      await this.db.users.save(user);
+} else {
+      let changed = false;
+      if (
+        validated.googleId &&
+        (user.googleId.startsWith('local-') || user.googleId.startsWith('google-oauth2-'))
+      ) {
+        user.googleId = validated.googleId;
+        changed = true;
+      }
+      if (input.role && user.role !== input.role) {
+        user.role = input.role;
+        changed = true;
+      }
+      if (changed) {
+        user.updatedAt = now;
+        await this.db.users.save(user);
+      }
     }
 
     const token = `adt_${crypto.randomBytes(24).toString('hex')}`;

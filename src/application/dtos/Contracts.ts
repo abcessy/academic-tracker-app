@@ -74,8 +74,9 @@ export interface NotificationDeliveryDTO {
 }
 
 export interface GoogleAuthInput {
-  email: string;
-  name: string;
+  accessToken?: string;
+  email?: string;
+  name?: string;
   role?: UserRole;
 }
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -15,6 +15,83 @@ import {
 } from '../../application/dtos/Contracts.ts';
 import { UserRole } from '../../domain/value-objects/Enums.ts';
 import { ApiError } from '../hooks/useTrackerApi.ts';
+
+interface GoogleTokenResponse {
+  access_token?: string;
+  error?: string;
+  error_description?: string;
+}
+
+interface GoogleTokenClientError {
+  type?: string;
+}
+
+interface GoogleTokenClient {
+  requestAccessToken: (overrideConfig?: { prompt?: string }) => void;
+}
+
+declare global {
+  interface Window {
+    google?: {
+      accounts?: {
+        oauth2?: {
+          initTokenClient: (config: {
+            client_id: string;
+            scope: string;
+            prompt?: string;
+            callback: (response: GoogleTokenResponse) => void;
+            error_callback?: (error: GoogleTokenClientError) => void;
+          }) => GoogleTokenClient;
+        };
+      };
+    };
+  }
+}
+
+let googleScriptPromise: Promise<void> | null = null;
+
+function loadGoogleIdentityScript(): Promise<void> {
+  if (typeof window === 'undefined') {
+    return Promise.reject(new Error('Google Sign-In is only available in the browser.'));
+  }
+  if (window.google?.accounts?.oauth2) {
+    return Promise.resolve();
+  }
+  if (googleScriptPromise) {
+    return googleScriptPromise;
+  }
+
+  googleScriptPromise = new Promise<void>((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src="https://accounts.google.com/gsi/client"]'
+    );
+    if (existing) {
+      existing.addEventListener('load', () => resolve(), { once: true });
+      existing.addEventListener(
+        'error',
+        () => {
+          googleScriptPromise = null;
+          reject(new Error('Unable to load Google Sign-In script.'));
+        },
+        { once: true }
+      );
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      googleScriptPromise = null;
+      reject(new Error('Unable to load Google Sign-In. Please check your connection or blocker settings.'));
+    };
+    document.head.appendChild(script);
+  });
+
+  return googleScriptPromise;
+}
 
 interface LoginPageProps {
   onLoginPassword: (input: LoginInput) => Promise<void>;
@@ -44,8 +121,27 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
   const [submitting, setSubmitting] = useState(false);
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
+  const [googleClientId, setGoogleClientId] = useState<string>(() => {
+    return (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined)?.trim() || '';
+  });
   const [localError, setLocalError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/auth/config')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { googleClientId?: string } | null) => {
+        if (!active || !data?.googleClientId) return;
+        setGoogleClientId(data.googleClientId.trim());
+      })
+      .catch(() => {
+        // Ignore config fetch failure; fallback handled on button click
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const switchMode = (nextMode: AuthMode) => {
     setMode(nextMode);
@@ -120,23 +216,81 @@ export const LoginPage: React.FC<LoginPageProps> = ({
     setLocalError(null);
     onClearError();
     setGoogleSubmitting(true);
+
     try {
-      await onLoginGoogle({
-        name: name.trim() || 'Princess Mae G. Morata',
-        email: email.trim() || 'princessmorataaa@gmail.com',
-        role,
+      let clientId = googleClientId;
+      if (!clientId) {
+        const res = await fetch('/api/auth/config').catch(() => null);
+        if (res?.ok) {
+          const data = (await res.json().catch(() => null)) as { googleClientId?: string } | null;
+          if (data?.googleClientId) {
+            clientId = data.googleClientId.trim();
+            setGoogleClientId(clientId);
+          }
+        }
+      }
+
+      if (!clientId) {
+        setLocalError(
+          'Google Sign-In is not configured yet (missing GOOGLE_CLIENT_ID). Please sign in or create an account with your email and password above.'
+        );
+        setGoogleSubmitting(false);
+        return;
+      }
+
+      await loadGoogleIdentityScript();
+      const oauth2 = window.google?.accounts?.oauth2;
+      if (!oauth2) {
+        throw new Error('Google Sign-In failed to initialize. Please try again.');
+      }
+
+      const client = oauth2.initTokenClient({
+        client_id: clientId,
+        scope: 'openid email profile',
+        prompt: 'select_account',
+        callback: async (tokenResponse) => {
+          if (tokenResponse.error || !tokenResponse.access_token) {
+            setLocalError(
+              tokenResponse.error === 'access_denied'
+                ? 'Google sign-in was cancelled.'
+                : 'Google sign-in could not be completed. Please try again.'
+            );
+            setGoogleSubmitting(false);
+            return;
+          }
+
+          try {
+            await onLoginGoogle({
+              accessToken: tokenResponse.access_token,
+              role,
+            });
+          } catch {
+            // Displayed via authError
+          } finally {
+            setGoogleSubmitting(false);
+          }
+        },
+        error_callback: (err) => {
+          setGoogleSubmitting(false);
+          if (err?.type === 'popup_closed') {
+            setLocalError('Google account chooser was closed before signing in.');
+          } else if (err?.type === 'popup_failed_to_open') {
+            setLocalError('Pop-up was blocked by your browser. Please allow pop-ups and try again.');
+          } else {
+            setLocalError('Unable to open Google sign-in window. Please try again.');
+          }
+        },
       });
-    } catch {
-      // Displayed via authError
-    } finally {
+
+      client.requestAccessToken({ prompt: 'select_account' });
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Unable to start Google Sign-In. Please try again.';
+      setLocalError(msg);
       setGoogleSubmitting(false);
     }
-  };
-
-  const fillDemoCredentials = () => {
-    switchMode('signin');
-    setEmail('princessmorataaa@gmail.com');
-    setPassword('student123');
   };
 
   const displayError = localError || authError;
@@ -350,7 +504,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g., Princess Mae G. Morata"
+                      placeholder="e.g., Jordan Reyes"
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
                     />
                     {fieldErrors.name && (
@@ -389,15 +543,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   >
                     Password
                   </label>
-                  {mode === 'signin' && (
-                    <button
-                      type="button"
-                      onClick={fillDemoCredentials}
-                      className="text-xs font-medium text-[#1D4ED8] hover:underline cursor-pointer"
-                    >
-                      Use demo account
-                    </button>
-                  )}
                 </div>
                 <div className="relative">
                   <input
