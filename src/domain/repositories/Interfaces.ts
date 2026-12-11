@@ -59,6 +59,16 @@ export interface IGoogleAuth {
 }
 
 export interface IEmailService {
+  sendTaskCreatedEmail(params: {
+    to: string;
+    studentName: string;
+    deadlineTitle: string;
+    subjectCode: string;
+    subjectName: string;
+    deadlineType: string;
+    dueDate: string;
+    deadlineId: string;
+  }): Promise<NotificationDeliveryRecord>;
   sendReminderEmail(params: {
     to: string;
     studentName: string;

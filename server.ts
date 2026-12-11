@@ -34,7 +34,7 @@ async function bootstrap(): Promise<void> {
 
   const authService = new AuthApplicationService(database, googleAuth);
   const subjectService = new SubjectApplicationService(database);
-  const deadlineService = new DeadlineApplicationService(database);
+  const deadlineService = new DeadlineApplicationService(database, emailService);
   const reminderService = new ReminderSchedulerService(
     database,
     emailService,

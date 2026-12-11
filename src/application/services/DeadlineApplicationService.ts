@@ -1,8 +1,8 @@
 import crypto from 'crypto';
 import { Deadline } from '../../domain/entities/Deadline.ts';
 import { Reminder } from '../../domain/entities/Reminder.ts';
-import { IDatabase } from '../../domain/repositories/Interfaces.ts';
-import { DeadlineStatus } from '../../domain/value-objects/Enums.ts';
+import { IDatabase, IEmailService } from '../../domain/repositories/Interfaces.ts';
+import { DEADLINE_TYPE_LABELS, DeadlineStatus } from '../../domain/value-objects/Enums.ts';
 import {
   AddDeadlineInput,
   DeadlineDTO,
@@ -12,9 +12,11 @@ import {
 
 export class DeadlineApplicationService {
   private readonly db: IDatabase;
+  private readonly emailService?: IEmailService;
 
-  constructor(db: IDatabase) {
+  constructor(db: IDatabase, emailService?: IEmailService) {
     this.db = db;
+    this.emailService = emailService;
   }
 
   async listDeadlines(
@@ -120,6 +122,27 @@ export class DeadlineApplicationService {
       });
       await this.db.reminders.save(reminder);
       savedReminders.push(reminder.toJSON());
+    }
+
+    if (this.emailService) {
+      try {
+        const user = await this.db.users.findById(userId);
+        if (user) {
+          const delivery = await this.emailService.sendTaskCreatedEmail({
+            to: user.email,
+            studentName: user.name,
+            deadlineTitle: deadline.title,
+            subjectCode: subject.code,
+            subjectName: subject.name,
+            deadlineType: DEADLINE_TYPE_LABELS[deadline.type] ?? deadline.type,
+            dueDate: deadline.dueDate,
+            deadlineId: deadline.id,
+          });
+          await this.db.recordDelivery(delivery);
+        }
+      } catch (err) {
+        console.error('Task-created email dispatch error:', err);
+      }
     }
 
     return {
