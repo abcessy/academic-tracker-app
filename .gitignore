@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local runtime data (contains user emails and password hashes)
+.data/
